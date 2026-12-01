@@ -14,6 +14,8 @@ export const GET: APIRoute = ({ site: origin }) => {
     '',
     `> ${site.description}`,
     '',
+    `${site.name} is a product of ${site.parent.name} (${site.parent.url}).`,
+    '',
     '## Why Trellis',
     ...principles.map((p) => `- ${p.title}: ${p.text}`),
     '',

@@ -9,6 +9,8 @@ export const site = {
   themeColor: '#F7F4EC',
   // Only a build with SITE_INDEXABLE=true may be indexed. Dev and preview builds are always noindex.
   indexable: process.env.SITE_INDEXABLE === 'true',
+  // The company behind the product. Linked from the header and footer, and named as publisher in the structured data.
+  parent: { name: 'Lemnisca', url: 'https://www.lemnisca.bio', label: 'by Lemnisca', footerLabel: 'A Lemnisca product' },
   nav: [
     { label: 'What is Trellis', href: '#what' },
     { label: 'Why Trellis', href: '#why' },

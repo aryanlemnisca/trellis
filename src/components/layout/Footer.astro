@@ -4,7 +4,8 @@ import { site } from '../../data/site.js';
 ---
 <footer class="sec">
   <div class="in gut">
-    <div><img src={logo} alt="Trellis" width="104" height="28" decoding="async" loading="lazy" /><p class="mono legal">© {new Date().getFullYear()} Trellis</p></div>
+    <div><img src={logo} alt="Trellis" width="104" height="28" decoding="async" loading="lazy" /><p class="mono legal">© {new Date().getFullYear()} <a href={site.parent.url}>{site.parent.name}</a></p>
+      <a class="parent-note" href={site.parent.url}>{site.parent.footerLabel} <span aria-hidden="true">↗</span></a></div>
     <nav aria-label="Footer">
       <div>
         {site.nav.map((l) => <a href={l.href}>{l.label}</a>)}

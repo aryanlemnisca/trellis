@@ -19,9 +19,14 @@ const graph = [
   {
     '@type': 'Organization',
     '@id': abs('/#organization'),
-    name: site.name,
-    url: abs('/'),
-    logo: { '@type': 'ImageObject', url: abs('/trellis-logo.png'), width: 900, height: 242 },
+    name: site.parent.name,
+    url: site.parent.url,
+    brand: {
+      '@type': 'Brand',
+      name: site.name,
+      url: abs('/'),
+      logo: { '@type': 'ImageObject', url: abs('/trellis-logo.png'), width: 900, height: 242 },
+    },
   },
   {
     '@type': 'WebSite',

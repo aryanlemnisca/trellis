@@ -8,6 +8,9 @@
 /* scrolling down: slide fully out of the viewport. Scrolling up: back to 0. */
 .nav.is-hidden { transform: translateY(-100%); }
 .nav .in { max-width: var(--container-wrap); margin-inline: auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 68px; }
+.nav .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.nav .parent { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; color: var(--color-ink-3); padding: 3px 0 3px 12px; border-left: 1px solid var(--color-rule); white-space: nowrap; transition: color .25s; }
+.nav .parent:hover { color: var(--color-orange); }
 .nav img { height: 28px; width: auto; display: block; }
 .nav nav { display: contents; }
 .nav ul { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; }
@@ -16,7 +19,7 @@
 .nav ul a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -7px; height: 2px; background: var(--color-orange); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease-out-expo); }
 .nav ul a:hover, .nav ul a.is-active { color: var(--color-orange); }
 .nav ul a.is-active::after { transform: scaleX(1); }
-.nav .btn { padding: 12px 16px; font-size: 12px; }
+.nav .btn { padding: 12px 16px; font-size: 12px; white-space: nowrap; flex: none; }
 .progress { position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: var(--color-orange); transform-origin: 0 50%; transform: scaleX(0); }
 @media (max-width: 960px) { .nav ul { display: none; } }
-@media (max-width: 400px) { .nav img { height: 22px; } .nav .btn { padding: 10px 12px; letter-spacing: .06em; } }
+@media (max-width: 400px) { .nav .brand { gap: 8px; } .nav .parent { padding-left: 8px; font-size: 9.5px; letter-spacing: .02em; } .nav img { height: 22px; } .nav .btn { padding: 10px 10px; letter-spacing: 0; font-size: 11px; } }
