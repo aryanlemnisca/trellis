@@ -6,6 +6,8 @@ export const site = {
   description:
     'Trellis recommends the design of experiments, builds protocols and ingests your data to find the shortest path to a robust bioprocess, with fewer runs.',
   locale: 'en',
+  // Google Tag Manager container. Set PUBLIC_GTM_ID to another ID, or to an empty value to turn GTM off.
+  gtmId: process.env.PUBLIC_GTM_ID ?? 'GTM-MZK9MD25',
   themeColor: '#F7F4EC',
   // Only a build with SITE_INDEXABLE=true may be indexed. Dev and preview builds are always noindex.
   indexable: process.env.SITE_INDEXABLE === 'true',
