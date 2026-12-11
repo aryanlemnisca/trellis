@@ -47,6 +47,19 @@ try { graph = JSON.parse(blocks[0])['@graph'] || []; } catch (e) { errors.push('
 const types = graph.map((n) => n['@type']);
 for (const t of ['Organization', 'WebSite', 'WebPage', 'SoftwareApplication']) must(types.includes(t), `JSON-LD missing ${t}`);
 
+// privacy policy page: must exist, be canonical, and have a clean heading outline
+{
+  const pp = existsSync('dist/privacy-policy/index.html') ? readFileSync('dist/privacy-policy/index.html', 'utf8') : '';
+  must(pp, 'dist/privacy-policy/index.html missing (the ads policy URL)');
+  if (pp) {
+    must(/<link rel="canonical" href="https?:\/\/[^"]*\/privacy-policy"/.test(pp), 'privacy page: canonical must end in /privacy-policy');
+    must((pp.match(/<h1[\s>]/g) || []).length === 1, 'privacy page: expected exactly one <h1>');
+    const lv = [...pp.matchAll(/<h([1-6])[\s>]/g)].map((m) => Number(m[1]));
+    lv.reduce((prev, cur) => { if (cur - prev > 1) errors.push(`privacy page: heading jumps h${prev} -> h${cur}`); return cur; }, 1);
+    must(/href="\/privacy-policy"/.test(html), 'home page does not link to /privacy-policy');
+  }
+}
+
 // indexability must agree everywhere
 const indexable = process.env.SITE_INDEXABLE === 'true';
 must(indexable ? robots.startsWith('index') : robots.startsWith('noindex'), `robots meta "${robots}" disagrees with SITE_INDEXABLE=${indexable}`);

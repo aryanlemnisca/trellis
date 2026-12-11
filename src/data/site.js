@@ -13,6 +13,13 @@ export const site = {
   indexable: process.env.SITE_INDEXABLE === 'true',
   // The company behind the product. Linked from the header and footer, and named as publisher in the structured data.
   parent: { name: 'Lemnisca', url: 'https://www.lemnisca.bio', label: 'by Lemnisca', footerLabel: 'A Lemnisca product' },
+  // Privacy policy facts. contactEmail is optional: while empty, the policy points people to the demo form instead.
+  privacy: {
+    path: '/privacy-policy',
+    updated: '11 December 2026',
+    controller: 'Lemnisca',
+    contactEmail: process.env.PUBLIC_PRIVACY_EMAIL ?? '',
+  },
   nav: [
     { label: 'What is Trellis', href: '#what' },
     { label: 'Why Trellis', href: '#why' },

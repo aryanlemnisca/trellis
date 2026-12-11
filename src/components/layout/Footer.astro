@@ -1,6 +1,8 @@
 ---
 import logo from '../../data/logo.js';
 import { site } from '../../data/site.js';
+const { home = true } = Astro.props;
+const h = home ? '' : '/';
 ---
 <footer class="sec">
   <div class="in gut">
@@ -8,8 +10,9 @@ import { site } from '../../data/site.js';
       <a class="parent-note" href={site.parent.url}>{site.parent.footerLabel} <span aria-hidden="true">↗</span></a></div>
     <nav aria-label="Footer">
       <div>
-        {site.nav.map((l) => <a href={l.href}>{l.label}</a>)}
-        <a href={site.cta.href}>{site.cta.label}</a>
+        {site.nav.map((l) => <a href={h + l.href}>{l.label}</a>)}
+        <a href={h + site.cta.href}>{site.cta.label}</a>
+        <a href={site.privacy.path}>Privacy policy</a>
       </div>
     </nav>
   </div>

@@ -59,3 +59,7 @@ form[data-state=success] > :not(.done) { display: none !important; }
 .linkbtn:hover { color: var(--color-orange); }
 
 @media (max-width: 520px) { .demo form { grid-template-columns: 1fr; } }
+
+.form-foot .consent { flex: 1 1 260px; margin: 0; font-size: 13px; line-height: 1.5; color: var(--color-ink-2); }
+.form-foot .consent a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.form-foot .consent a:hover { color: var(--color-orange); }

@@ -22,6 +22,7 @@ export const GET: APIRoute = ({ site: origin }) => {
     '## Pages',
     `- [Home](${url('/')}): overview, case study and demo request`,
     `- [Book a demo](${url('/#demo')}): request a demo`,
+    `- [Privacy policy](${url(site.privacy.path)}): what personal data this site collects, why, and your rights`,
   ].join('\n');
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };

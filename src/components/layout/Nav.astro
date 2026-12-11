@@ -1,19 +1,22 @@
 ---
 import logo from '../../data/logo.js';
 import { site } from '../../data/site.js';
+/* On the home page links are in-page anchors; on any other page they go back to the home page sections. */
+const { home = true } = Astro.props;
+const h = home ? '' : '/';
 ---
 <header class="nav" id="top">
   <div class="in gut">
     <div class="brand">
-      <a href="#top" aria-label="Trellis home"><img src={logo} alt="Trellis" width="104" height="28" decoding="async" /></a>
+      <a href={home ? '#top' : '/'} aria-label="Trellis home"><img src={logo} alt="Trellis" width="104" height="28" decoding="async" /></a>
       <a class="parent mono" href={site.parent.url} aria-label={`${site.parent.name} (opens the ${site.parent.name} site)`}>{site.parent.label}<span aria-hidden="true"> ↗</span></a>
     </div>
     <nav aria-label="Primary">
       <ul>
-        {site.nav.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        {site.nav.map((l) => <li><a href={h + l.href}>{l.label}</a></li>)}
       </ul>
     </nav>
-    <a class="btn btn-ink" href={site.cta.href}>{site.cta.label}</a>
+    <a class="btn btn-ink" href={h + site.cta.href}>{site.cta.label}</a>
   </div>
   <div class="progress" id="progress"></div>
 </header>

@@ -1,0 +1,21 @@
+/* Long-form legal / policy pages. One readable column inside the trellis frame. */
+.legal-page { padding-block: clamp(56px, 8vw, 112px); }
+.legal-page .doc { max-width: 46rem; }
+.legal-page h1 { font-size: clamp(2.2rem, 4.4vw, 3.6rem); margin-top: 28px; }
+.legal-page .updated { margin-top: 18px; }
+.legal-page .intro { margin-top: 28px; font-size: clamp(16px, 1.35vw, 18px); }
+.legal-page h2 { margin-top: clamp(40px, 5vw, 64px); font-size: clamp(1.4rem, 2.2vw, 1.8rem); }
+.legal-page h3 { margin-top: 28px; font-size: 1.1rem; }
+.legal-page p, .legal-page li { margin-top: 14px; color: var(--color-ink-2); line-height: 1.65; }
+.legal-page ul { margin: 14px 0 0; padding-left: 1.25em; list-style: disc; }
+.legal-page li { margin-top: 8px; }
+.legal-page a { color: var(--color-ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--color-rule); transition: color .25s, text-decoration-color .25s; }
+.legal-page a:hover { color: var(--color-orange); text-decoration-color: var(--color-orange); }
+.legal-page table { width: 100%; margin-top: 18px; border-collapse: collapse; font-size: 15px; }
+.legal-page th, .legal-page td { text-align: left; vertical-align: top; padding: 12px 14px 12px 0; border-top: 1px solid var(--color-rule); color: var(--color-ink-2); }
+.legal-page th { color: var(--color-ink); font-weight: 500; width: 34%; }
+.legal-page tr:last-child th, .legal-page tr:last-child td { border-bottom: 1px solid var(--color-rule); }
+@media (max-width: 640px) {
+  .legal-page th, .legal-page td { display: block; width: auto; padding-right: 0; }
+  .legal-page td { border-top: 0; padding-top: 0; }
+}

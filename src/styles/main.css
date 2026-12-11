@@ -29,6 +29,7 @@
 @import "./components/footer.css" layer(components);
 @import "./components/form.css" layer(components);
 @import "./components/reveal.css" layer(components);
+@import "./components/legal.css" layer(components);
 
 @import "./sections/hero.css" layer(components);
 @import "./sections/split.css" layer(components);

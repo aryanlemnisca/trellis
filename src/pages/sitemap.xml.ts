@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 
 /* One <url> per public page. Add new pages to PAGES as the site grows. */
-const PAGES = ['/'];
+const PAGES = ['/', '/privacy-policy'];
 
 export const GET: APIRoute = ({ site }) => {
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
